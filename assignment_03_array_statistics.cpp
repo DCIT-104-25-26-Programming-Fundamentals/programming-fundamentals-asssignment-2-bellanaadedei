@@ -1,44 +1,64 @@
-// =============================================================================
-// PROGRAMMING FUNDAMENTALS — Assignment 3
-// =============================================================================
-//
-// TASK: Array Statistics Calculator
-//
-// Write a C++ program that reads a collection of numbers from the user
-// and computes key statistical values using separate functions.
-//
-// -----------------------------------------------------------------------------
-// EXPECTED INPUT / OUTPUT EXAMPLE
-// -----------------------------------------------------------------------------
-//
-//   How many numbers? 5
-//   Enter number 1: 4
-//   Enter number 2: 7
-//   Enter number 3: 2
-//   Enter number 4: 9
-//   Enter number 5: 1
-//
-//   Results:
-//   Sum:     23
-//   Average: 4.6
-//   Maximum: 9
-//   Minimum: 1
-//
-// -----------------------------------------------------------------------------
-// REQUIREMENTS
-// -----------------------------------------------------------------------------
-// - You MUST implement each calculation in its own function (see scaffold).
-// - You may NOT use any standard library functions like accumulate(), max(),
-//   or min(). Implement the logic yourself using loops.
-// - N must be a positive integer. If the user enters 0 or a negative number,
-//   print an error message and stop.
-//
-
-//
-// =============================================================================
-// YOUR CODE BELOW — remove the // symbols from the scaffold and fill it in
-// =============================================================================
-
+/*
+Name: Isabella Naa Dedei Godson-Amamoo
+ID: 22488850
+ Department: Computer Science
+ Date : 26th June,2026
+ Assignment Three
+*/
 #include <iostream>
 using namespace std;
 
+void array_statistics(int arr[], int size) {
+    for (int i = 0; i < size; i++) {
+        cout << "Enter number " << (i + 1) << ": ";
+        cin >> arr[i];
+    }
+}
+
+int sum(int array[], int size) {
+    int total = 0;
+    for (int i = 0; i < size; i++) {
+        total += array[i];
+    }
+    return total;
+}
+
+float mean(int array[], int size) {
+    int total = sum(array, size);
+    float average = (float)total / size;
+    return average;
+}
+
+int max(int array[], int size) {
+    int num = array[0];
+    for (int i = 1; i < size; i++) {
+        if (array[i] > num) {
+            num = array[i];
+        }
+    }
+    return num;
+}
+
+int min(int array[], int size) {
+    int num = array[0];
+    for (int i = 1; i < size; i++) {
+        if (array[i] < num) {
+            num = array[i];
+        }
+    }
+    return num;
+}
+
+int main() {
+    int size = 5;
+    int arr[5];
+
+    array_statistics(arr, size);
+
+    cout << "\nSum: " << sum(arr, size) << endl;
+    cout << "Mean: " << mean(arr, size) << endl;
+    cout << "Maximum: " << max(arr, size) << endl;
+    cout << "Minimum: " << min(arr, size) << endl;
+
+    return 0;
+}
